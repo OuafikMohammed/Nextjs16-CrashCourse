@@ -3,6 +3,8 @@ import { Schibsted_Grotesk , Martian_Mono} from "next/font/google";
 import "./globals.css";
 import LightRays from "@/components/LightRays";
 import Navbar from "@/components/navbar";
+import { Providers } from "./providers";
+import PostHogPageView from "./posthog-pageview";
 const schibstedGrotesk = Schibsted_Grotesk({
   variable: "--font-schibsted-grotesk",
   subsets: ["latin"],
@@ -28,7 +30,9 @@ export default function RootLayout({
       <body
         className={`${schibstedGrotesk.variable} ${martianMono.variable} min-h-screen antialiased`}
       >
-      <Navbar />
+        <Providers>
+          <PostHogPageView />
+          <Navbar />
           <div className="absolute inset-0 top-0 z-[-1] min-h-screen overflow-y-auto">
               <LightRays
                 raysOrigin="top-center"
@@ -46,6 +50,7 @@ export default function RootLayout({
           <main>
               {children}
           </main>
+        </Providers>
       </body>
     </html>
   );

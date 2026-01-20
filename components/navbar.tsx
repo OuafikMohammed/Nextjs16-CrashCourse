@@ -1,6 +1,16 @@
+'use client'
+
 import Link from "next/link"
 import Image from "next/image"
+// import { useEffect } from "react"
+// import posthog from "posthog-js"
+
 const Navbar = () => {
+    // useEffect(() => {
+    //     // Test event to verify PostHog is working
+    //     posthog.capture('installation_test_event')
+    // }, [])
+
     return (
         <header >
             <nav className="flex items-center justify-between p-4">
